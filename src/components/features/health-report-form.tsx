@@ -28,10 +28,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 
 const formSchema = z.object({
-  symptoms: z
-    .string()
-    .min(1, 'Please enter at least one symptom.')
-    .transform((val) => val.split(',').map((s) => s.trim())),
+  symptoms: z.string().min(1, 'Please enter at least one symptom.'),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -43,7 +40,7 @@ export function HealthReportForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      symptoms: [],
+      symptoms: '',
     },
   });
 
@@ -51,8 +48,9 @@ export function HealthReportForm() {
     setIsLoading(true);
     setPrediction(null);
     try {
+      const symptomsArray = data.symptoms.split(',').map((s) => s.trim());
       const result = await healthReportDiseasePrediction({
-        symptoms: data.symptoms,
+        symptoms: symptomsArray,
       });
       setPrediction(result.diseasePrediction);
     } catch (error) {
@@ -89,8 +87,6 @@ export function HealthReportForm() {
                     <Input
                       placeholder="e.g., fever, headache, cough"
                       {...field}
-                      // The form expects a string, so we join the array
-                      value={Array.isArray(field.value) ? field.value.join(', ') : ''}
                       disabled={isLoading}
                     />
                   </FormControl>
