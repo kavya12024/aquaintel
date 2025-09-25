@@ -23,6 +23,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
 import { UserNav } from './user-nav';
+import React from 'react';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -51,10 +52,10 @@ export function Sidebar() {
                 isActive={pathname === item.href}
                 tooltip={item.label}
               >
-                <>
+                <React.Fragment>
                   <item.icon />
                   <span>{item.label}</span>
-                </>
+                </React.Fragment>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
