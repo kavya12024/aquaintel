@@ -5,7 +5,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AquaPulse',
+  title: 'AquaIntel',
   description: 'A public health and water quality monitoring dashboard.',
 };
 
