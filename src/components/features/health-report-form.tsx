@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -107,12 +108,12 @@ export function HealthReportForm() {
             <h4 className="mb-2 font-semibold">Prediction Result</h4>
             <div className="flex items-center gap-2">
               <Stethoscope className="h-5 w-5 text-secondary" />
-              <p>
+              <div className="text-sm">
                 Predicted Condition:{' '}
                 <Badge variant="secondary" className="text-base">
                   {prediction}
                 </Badge>
-              </p>
+              </div>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               Disclaimer: This is an AI-based prediction and not a substitute for professional medical advice. Please consult a doctor.
