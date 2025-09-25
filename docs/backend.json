@@ -1,0 +1,45 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile information.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's role in the system.",
+          "enum": ["User", "Official", "Volunteer"]
+        },
+        "language": {
+          "type": "string",
+          "description": "The user's preferred language."
+        },
+        "location": {
+          "type": "string",
+          "description": "The user's general location."
+        },
+        "contactInfo": {
+          "type": "string",
+          "description": "The user's contact information (email or phone)."
+        }
+      },
+      "required": ["name", "role", "language"]
+    }
+  },
+  "auth": {
+    "providers": ["email", "phone"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profile information."
+    }
+  }
+}

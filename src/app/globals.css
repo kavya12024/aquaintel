@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --background: 195 100% 95%;
+    --background: 200 100% 95%; /* Light Cyan */
     --foreground: 215 28% 17%;
-    --card: 195 100% 98%;
+    --card: 200 100% 98%;
     --card-foreground: 215 28% 17%;
-    --popover: 195 100% 98%;
+    --popover: 200 100% 98%;
     --popover-foreground: 215 28% 17%;
-    --primary: 195 100% 50%;
+    --primary: 195 100% 50%; /* Aqua Blue */
     --primary-foreground: 0 0% 100%;
-    --secondary: 145 63% 49%;
+    --secondary: 158 60% 50%; /* Emerald Green */
     --secondary-foreground: 0 0% 100%;
-    --muted: 195 20% 88%;
+    --muted: 200 20% 88%;
     --muted-foreground: 215 20% 45%;
-    --accent: 45 87% 50%;
+    --accent: 45 87% 50%; /* Warm Yellow */
     --accent-foreground: 45 100% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 195 20% 85%;
-    --input: 195 20% 85%;
+    --border: 200 20% 85%;
+    --input: 200 20% 85%;
     --ring: 195 100% 50%;
     --chart-1: 195 100% 50%;
-    --chart-2: 145 63% 49%;
+    --chart-2: 158 60% 50%;
     --chart-3: 45 87% 50%;
     --chart-4: 0 84.2% 60.2%;
     --chart-5: 215 28% 17%;
@@ -32,17 +32,17 @@
   }
   .dark {
     --background: 200 15% 12%;
-    --foreground: 195 100% 95%;
+    --foreground: 200 100% 95%;
     --card: 200 15% 17%;
-    --card-foreground: 195 100% 95%;
+    --card-foreground: 200 100% 95%;
     --popover: 200 15% 17%;
-    --popover-foreground: 195 100% 95%;
+    --popover-foreground: 200 100% 95%;
     --primary: 195 100% 50%;
     --primary-foreground: 200 15% 12%;
-    --secondary: 145 63% 49%;
+    --secondary: 158 60% 50%;
     --secondary-foreground: 200 15% 12%;
     --muted: 200 15% 25%;
-    --muted-foreground: 195 20% 75%;
+    --muted-foreground: 200 20% 75%;
     --accent: 45 87% 50%;
     --accent-foreground: 45 100% 10%;
     --destructive: 0 62.8% 30.6%;
@@ -51,10 +51,10 @@
     --input: 200 15% 25%;
     --ring: 195 100% 50%;
     --chart-1: 195 100% 50%;
-    --chart-2: 145 63% 49%;
+    --chart-2: 158 60% 50%;
     --chart-3: 45 87% 50%;
     --chart-4: 0 72% 51%;
-    --chart-5: 195 100% 95%;
+    --chart-5: 200 100% 95%;
   }
 }
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,16 +12,66 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CreditCard, LogOut, Settings, User } from 'lucide-react';
+import { LogOut, Settings, User } from 'lucide-react';
+import { useUser } from '@/firebase';
+import { getAuth, signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import { doc } from 'firebase/firestore';
+import { useDoc, useFirestore } from '@/firebase';
+import { useMemo } from 'react';
+
+type UserProfile = {
+  name: string;
+  email: string;
+  role: string;
+};
 
 export function UserNav() {
-    const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+  const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+
+  const userProfileRef = useMemo(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  
+  const { data: userProfile } = useDoc<UserProfile>(userProfileRef);
+
+  const handleLogout = async () => {
+    const auth = getAuth();
+    try {
+      await signOut(auth);
+      toast({ title: 'Logged Out' });
+      router.push('/login');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: error.message,
+      });
+    }
+  };
+  
+  if (!user) {
+    return null;
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
           <Avatar className="h-9 w-9">
-            {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
+            {userAvatar && (
+              <AvatarImage
+                src={userAvatar.imageUrl}
+                alt="User Avatar"
+                data-ai-hint={userAvatar.imageHint}
+              />
+            )}
             <AvatarFallback>
               <User />
             </AvatarFallback>
@@ -29,9 +81,14 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Citizen User</p>
+            <p className="text-sm font-medium leading-none">
+              {userProfile?.name ?? 'User'}
+            </p>
             <p className="text-xs leading-none text-muted-foreground">
-              user@example.com
+              {user.email}
+            </p>
+            <p className="text-xs leading-none text-muted-foreground pt-1 font-bold">
+              Role: {userProfile?.role}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -47,7 +104,7 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

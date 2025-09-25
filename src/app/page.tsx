@@ -1,3 +1,8 @@
+'use client';
+
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
 import { HealthReportForm } from '@/components/features/health-report-form';
@@ -8,6 +13,19 @@ import { Chatbot } from '@/components/features/chatbot';
 import { SidebarInset } from '@/components/ui/sidebar';
 
 export default function DashboardPage() {
+  const { user, loading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return <div>Loading...</div>; // Or a proper loading spinner
+  }
+
   return (
     <div className="flex min-h-screen w-full">
       <Sidebar />
