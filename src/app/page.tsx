@@ -10,7 +10,7 @@ import { WaterQualityMonitoring } from '@/components/features/water-quality-moni
 import { OutbreakMap } from '@/components/features/outbreak-map';
 import { FakeNewsDetector } from '@/components/features/fake-news-detector';
 import { Chatbot } from '@/components/features/chatbot';
-import { SidebarInset } from '@/components/ui/sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 export default function DashboardPage() {
   const { user, loading } = useUser();
@@ -27,33 +27,35 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full">
-      <Sidebar />
-      <div className="flex flex-1 flex-col">
-        <Header />
-        <SidebarInset>
-          <main className="flex-1 p-4 md:p-6 lg:p-8">
-            <div className="grid grid-cols-12 gap-6">
-              <div className="col-span-12 lg:col-span-7">
-                <HealthReportForm />
-              </div>
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <Sidebar />
+        <div className="flex flex-1 flex-col">
+          <Header />
+          <SidebarInset>
+            <main className="flex-1 p-4 md:p-6 lg:p-8">
+              <div className="grid grid-cols-12 gap-6">
+                <div className="col-span-12 lg:col-span-7">
+                  <HealthReportForm />
+                </div>
 
-              <div className="col-span-12 lg:col-span-5">
-                <WaterQualityMonitoring />
-              </div>
+                <div className="col-span-12 lg:col-span-5">
+                  <WaterQualityMonitoring />
+                </div>
 
-              <div className="col-span-12 lg:col-span-8">
-                <OutbreakMap />
-              </div>
+                <div className="col-span-12 lg:col-span-8">
+                  <OutbreakMap />
+                </div>
 
-              <div className="col-span-12 lg:col-span-4 space-y-6">
-                <FakeNewsDetector />
-                <Chatbot />
+                <div className="col-span-12 lg:col-span-4 space-y-6">
+                  <FakeNewsDetector />
+                  <Chatbot />
+                </div>
               </div>
-            </div>
-          </main>
-        </SidebarInset>
+            </main>
+          </SidebarInset>
+        </div>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }
